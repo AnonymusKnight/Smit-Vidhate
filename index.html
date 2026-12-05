@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smit Vidhate | DevOps Engineer &amp; GCP Cloud Architect</title>
+<meta name="description" content="Portfolio of Smit Vidhate, DevOps Engineer and GCP Cloud Architect: GCP, AWS, Kubernetes, Terraform, Kafka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--surface:#fff;--ink:#14202b;--muted:#53636f;--line:#cfd8df;--accent:#0b6bcb;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1820;--surface:#16222d;--ink:#e6edf2;--muted:#9fb0bc;--line:#2a3a47;--accent:#5aa9f5;--on:#0f1820}}
+:root[data-theme=dark]{--bg:#0f1820;--surface:#16222d;--ink:#e6edf2;--muted:#9fb0bc;--line:#2a3a47;--accent:#5aa9f5;--on:#0f1820}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 1.25rem}
+.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:1rem}
+.nav b{font-family:"Bricolage Grotesque",sans-serif}
+.links{display:flex;gap:1.1rem;align-items:center}
+.links a{color:var(--muted);text-decoration:none;font-weight:500;padding:.2rem 0;border-bottom:2px solid transparent}
+.links a:hover{color:var(--ink)}
+.links a.on{color:var(--ink);border-color:var(--accent)}
+.icon{background:none;border:1px solid var(--line);border-radius:6px;padding:.3rem .6rem}
+#menu{display:none}
+@media (max-width:720px){
+#menu{display:inline-block}
+.links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:1rem 1.25rem;border-bottom:1px solid var(--line);gap:.8rem}
+.links.open{display:flex}}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem;align-items:center;padding:3.5rem 0}
+.hero h1{font-size:clamp(2.5rem,7vw,4.8rem);font-weight:800;letter-spacing:-.02em}
+.role{font-size:1.25rem;color:var(--muted);margin:.8rem 0 1.2rem;min-height:1.9em}
+.role span{color:var(--accent);font-weight:500}
+.sum{max-width:56ch;margin:0 0 1.5rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--accent);background:none}
+.btn.p{background:var(--accent);color:var(--on)}
+.btn.s{color:var(--accent)}
+.photo{position:relative;justify-self:center;width:min(100%,340px)}
+.photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.photo::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid var(--accent);border-radius:12px;z-index:-1}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding-top:2rem}.photo{order:-1;width:min(70%,260px)}}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+section h2{font-size:2rem;margin-bottom:1.4rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-top:1.6rem}
+.stat{background:var(--surface);border:1px solid var(--line);padding:1.1rem;border-radius:6px}
+.stat strong{display:block;font:800 2.4rem "Bricolage Grotesque",sans-serif;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.35rem .9rem}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.pills li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.35rem .75rem}
+.pills li[hidden]{display:none}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin-bottom:.7rem}
+summary{cursor:pointer;padding:1rem 1.1rem;font:600 1.1rem "Bricolage Grotesque",sans-serif}
+details[open] summary{border-bottom:1px solid var(--line)}
+details ul{margin:0;padding:1rem 1.1rem 1rem 2.3rem}
+details li{margin-bottom:.4rem;max-width:72ch}
+.meta{color:var(--muted);margin:-.8rem 0 1.2rem}
+.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.9rem 1rem;text-align:left}
+.proj:hover,.proj[aria-expanded=true]{border-color:var(--accent)}
+.proj small{display:block;color:var(--muted)}
+#pinfo{margin-top:1rem;padding:1rem;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 6px 6px 0;min-height:3.4rem}
+form{display:grid;gap:.9rem;max-width:520px}
+label{display:grid;gap:.25rem;font-weight:500}
+input,textarea{font:inherit;padding:.65rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+#toast{color:var(--accent);font-weight:500}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted)}
+#top{position:fixed;right:1rem;bottom:1rem;display:none;background:var(--accent);color:var(--on);border:0;border-radius:6px;padding:.5rem .8rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<b>Smit Vidhate</b>
+<nav class="links" id="links" aria-label="Main">
+<a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+</nav>
+<div>
+<button class="icon" id="theme" aria-label="Switch light or dark theme">Theme</button>
+<button class="icon" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">Menu</button>
+</div>
+</div></header>
+
+<main class="wrap">
+<div class="hero" id="about">
+<div>
+<h1>Smit Vidhate</h1>
+<p class="role" aria-live="polite">I work on <span id="type"></span></p>
+<p class="sum">DevOps Engineer and GCP Cloud Architect with 4+ years of experience building secure, scalable and cost-effective cloud infrastructure and Kafka streaming platforms for enterprise clients.</p>
+<div class="btns"><a class="btn p" href="#contact">Get in touch</a><a class="btn s" href="#experience">See my work</a></div>
+</div>
+<div class="photo"><img src="smit.jpg" alt="Portrait of Smit Vidhate" width="700" height="700"></div>
+</div>
+
+<section>
+<h2>Results</h2>
+<p style="max-width:66ch;margin:0">At Prevoyance IT Solutions, Nagpur (July 2022 to present), these are the results I'm proudest of.</p>
+<div class="stats">
+<div class="stat"><strong data-n="50">0%</strong>faster deployments with Infrastructure as Code</div>
+<div class="stat"><strong data-n="30">0%</strong>lower resource use and cost on GCP</div>
+<div class="stat"><strong data-n="25">0%</strong>lower Kafka event processing latency</div>
+<div class="stat"><strong data-n="30">0%</strong>fewer system errors after a software update</div>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="chips" role="group" aria-label="Filter skills">
+<button class="chip" aria-pressed="true" data-f="all">All</button>
+<button class="chip" aria-pressed="false" data-f="cloud">Cloud</button>
+<button class="chip" aria-pressed="false" data-f="auto">Automation and CI/CD</button>
+<button class="chip" aria-pressed="false" data-f="kafka">Kafka</button>
+<button class="chip" aria-pressed="false" data-f="sec">Security and monitoring</button>
+</div>
+<ul class="pills" id="pills"></ul>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+<p class="meta">DevOps Engineer / GCP Cloud Architect, Prevoyance IT Solutions, Nagpur. July 2022 to present.</p>
+<details open><summary>Cloud architecture</summary><ul>
+<li>Designed highly available, scalable GCP solutions for multiple enterprise clients.</li>
+<li>Led migration of on-premises applications to GCP, improving cloud-native performance and cost.</li>
+<li>Configured VPCs, load balancers, DNS and firewalls for secure service-to-service communication.</li>
+<li>Built data pipelines with Cloud Dataflow and microservices on GKE.</li></ul></details>
+<details><summary>Automation and CI/CD</summary><ul>
+<li>Provisioned cloud resources with Terraform and Deployment Manager, cutting deployment time by 50%.</li>
+<li>Built CI/CD pipelines in Jenkins and GitLab CI/CD for build, test and deploy across environments.</li>
+<li>Containerized apps with Docker and ran them on Kubernetes.</li>
+<li>Automated configuration and deployment with Ansible, Bash and Python.</li></ul></details>
+<details><summary>Security, monitoring and cost</summary><ul>
+<li>Applied IAM roles, encryption and firewall rules; ran regular security audits and patching.</li>
+<li>Set up monitoring and alerting with Stackdriver, Prometheus and Grafana.</li>
+<li>Tuned GCP workloads, reducing resource use and cost by 30%.</li>
+<li>Managed Linux production servers, wrote runbooks and mentored junior engineers.</li></ul></details>
+<details><summary>Apache Kafka and Confluent</summary><ul>
+<li>Deployed Confluent Kafka clusters on-premises and on AWS, GCP and Azure, plus Confluent Cloud.</li>
+<li>Configured topics, partitions, replication and retention for reliability and minimal message loss.</li>
+<li>Integrated Kafka Connect, managed Schema Registry, and built stream processing with Kafka Streams and KSQL.</li>
+<li>Tuned consumers to cut event processing latency by 25%.</li>
+<li>Secured clusters with RBAC and administered them with Confluent CLI, REST Proxy and Control Center.</li></ul></details>
+<h3 style="margin:2rem 0 .5rem">Education</h3>
+<p style="margin:0"><strong>BE in Computer Science</strong>, Sant Gadge Baba Amravati University, Amravati. 2018 to 2022.</p>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<p class="meta">Select a project to see its focus.</p>
+<div class="projs" id="projs"></div>
+<div id="pinfo" aria-live="polite">Select a project above.</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Open to DevOps and cloud architecture work. Send a message and your email app will open with it filled in.</p>
+<form id="form">
+<label>Your name<input name="n" required autocomplete="name"></label>
+<label>Your email<input name="e" type="email" required autocomplete="email"></label>
+<label>Message<textarea name="m" rows="4" required></textarea></label>
+<div class="row"><button class="btn p" type="submit">Send message</button><button class="btn s" type="button" id="copy">Copy email address</button><span id="toast" role="status"></span></div>
+</form>
+<p style="margin-top:1.5rem"><a href="tel:+917218142991">+91 7218142991</a><br><a href="https://linkedin.com/in/smit-vidhate" rel="noopener">linkedin.com/in/smit-vidhate</a></p>
+</section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Smit Vidhate</div></footer>
+<button id="top" aria-label="Back to top">Top</button>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EMAIL="smitvidhate123@gmail.com";
+// theme
+const root=document.documentElement;
+try{const t=localStorage.getItem("theme");if(t)root.dataset.theme=t}catch(e){}
+$("#theme").onclick=()=>{
+ const dark=root.dataset.theme==="dark"||(root.dataset.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);
+ root.dataset.theme=dark?"light":"dark";
+ try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}
+};
+// menu
+$("#menu").onclick=e=>{const o=$("#links").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)};
+$$("#links a").forEach(a=>a.onclick=()=>{$("#links").classList.remove("open");$("#menu").setAttribute("aria-expanded",false)});
+// typing line
+const words=["Google Cloud and AWS","Kubernetes and GKE","Terraform and CI/CD","Kafka and Confluent"],el=$("#type");
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=words[0]}
+else{let w=0,c=0,del=false;(function tick(){
+ const s=words[w];el.textContent=s.slice(0,c);
+ if(!del&&c===s.length){del=true;return setTimeout(tick,1600)}
+ if(del&&c===0){del=false;w=(w+1)%words.length}
+ c+=del?-1:1;setTimeout(tick,del?35:70)})()}
+// counters
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);
+ const el=x.target,n=+el.dataset.n;let i=0;const step=()=>{i=Math.min(n,i+Math.ceil(n/25));el.textContent=i+"%";if(i<n)requestAnimationFrame(step)};step()}),{threshold:.6});
+$$("[data-n]").forEach(e=>io.observe(e));
+// skills
+const skills=[["Google Cloud Platform","cloud"],["AWS","cloud"],["Compute Engine","cloud"],["GKE","cloud"],["BigQuery","cloud"],["Cloud Spanner","cloud"],["Cloud Functions","cloud"],["Cloud SQL","cloud"],["Firestore","cloud"],["Bigtable","cloud"],["Cloud Dataflow","cloud"],["VPC and networking","cloud"],["Terraform","auto"],["Deployment Manager","auto"],["Docker","auto"],["Kubernetes","auto"],["Jenkins","auto"],["GitLab CI/CD","auto"],["Ansible","auto"],["Bash","auto"],["Python","auto"],["Linux","auto"],["Apache Kafka","kafka"],["Confluent Platform","kafka"],["Confluent Cloud","kafka"],["Kafka Connect","kafka"],["Kafka Streams","kafka"],["KSQL","kafka"],["Schema Registry","kafka"],["Control Center","kafka"],["REST Proxy","kafka"],["IAM","sec"],["RBAC","sec"],["Encryption","sec"],["Firewall rules","sec"],["Stackdriver","sec"],["Prometheus","sec"],["Grafana","sec"]];
+$("#pills").innerHTML=skills.map(s=>`<li data-c="${s[1]}">${s[0]}</li>`).join("");
+$$(".chip").forEach(b=>b.onclick=()=>{
+ $$(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ $$("#pills li").forEach(li=>li.hidden=b.dataset.f!=="all"&&li.dataset.c!==b.dataset.f)});
+// projects
+const projects=[["GMS","Grant Management System","Cloud infrastructure and deployment support for a grant management platform."],["Rise with Protean","","Client project delivered on GCP and AWS infrastructure."],["Agristack","","Cloud and DevOps work for an agriculture technology project."],["Onest","","Client project with CI/CD and container-based deployment."],["NADP","National Agriculture Data Platform","Cloud data platform work, including data pipelines and infrastructure."],["DEH","","Client project with cloud infrastructure and DevOps support."],["CKYC","Central KYC","Secure cloud infrastructure for a KYC platform."],["Billing and Charging","Kafka","Kafka and Confluent cluster setup and tuning for billing event streams."],["DPSecure","Kafka","Kafka platform setup, access control and monitoring."],["Finone-UBPS","Kafka","Kafka streaming platform deployment and administration."],["Falcon-NEFT","Kafka","Kafka topics, connectors and cluster operations for payment messaging."],["Falcon","Kafka","Kafka cluster deployment, scaling and tuning."]];
+$("#projs").innerHTML=projects.map((p,i)=>`<button class="proj" data-i="${i}" aria-expanded="false">${p[0]}<small>${p[1]||"Client project"}</small></button>`).join("");
+$$(".proj").forEach(b=>b.onclick=()=>{
+ $$(".proj").forEach(x=>x.setAttribute("aria-expanded",x===b));
+ const p=projects[b.dataset.i];$("#pinfo").innerHTML=`<strong>${p[0]}</strong>${p[1]?" ("+p[1]+")":""}<br>${p[2]}`});
+// contact
+$("#form").onsubmit=e=>{e.preventDefault();const f=e.target;
+ const body=`${f.m.value}\n\nFrom: ${f.n.value} (${f.e.value})`;
+ location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Portfolio message from "+f.n.value)}&body=${encodeURIComponent(body)}`;
+ $("#toast").textContent="Opening your email app."};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(EMAIL);$("#toast").textContent="Email copied."}catch(e){$("#toast").textContent=EMAIL}};
+// scroll spy and back to top
+const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$("#links a").forEach(a=>a.classList.toggle("on",a.hash==="#"+x.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+$$("#about,#skills,#experience,#projects,#contact").forEach(s=>spy.observe(s));
+addEventListener("scroll",()=>{$("#top").style.display=scrollY>600?"block":"none"});
+$("#top").onclick=()=>scrollTo({top:0});
+</script>
+</body>
+</html>
